@@ -23,21 +23,23 @@
     canvas {
       /* 使用视口单位确保始终占满窗口 */
       width: 100vw;
-      height: calc(100vh - 100px); /* 减去<p>标签的高度（假设字体大小24px + 下边距10px） */
+      height: calc(100vh - 34px); /* 减去<p>标签的高度（24px 字体 + 10px margin） */
     }
   </style>
 </head>
 
 <body>
-  <p>“愿你在2025年里，生活如烟花般绚烂，每一个梦想都能绽放光彩，新年快乐！”</p >
+  <p>“愿你在2025年里，生活如烟花般绚烂，每一个梦想都能绽放光彩，新年快乐！”</p>
   <canvas id="greetingCanvas"></canvas>
   <script>
     const canvas = document.getElementById('greetingCanvas');
     const ctx = canvas.getContext('2d');
+    const messageElement = document.querySelector('p');
 
     function updateCanvasSize() {
       canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight - 34; // 减去<p>标签的高度
+      const offset = messageElement.offsetHeight;
+      canvas.height = window.innerHeight - offset; // 根据<p>标签的实际高度调整
     }
 
     // 初始设置canvas尺寸
