@@ -263,7 +263,9 @@
       const tipColor = colors[tipColorIndex];
       ctx.font = `${fontSize.tip}px Arial`;
       ctx.fillStyle = tipColor;
-      ctx.fillText(translations[currentLanguage].tip, canvas.width / 2, canvas.height - 50);
+      // 根据屏幕尺寸调整底部边距，避免被浏览器UI遮挡
+      const bottomMargin = window.innerWidth <= 768 ? 100 : 60;
+      ctx.fillText(translations[currentLanguage].tip, canvas.width / 2, canvas.height - bottomMargin);
 
       requestAnimationFrame(drawScene);
     }
