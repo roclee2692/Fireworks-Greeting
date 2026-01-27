@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     /* 重置默认边距和内边距 */
     body,
@@ -19,31 +20,37 @@
       align-items: center;
       padding: 10px 20px;
       background-color: rgba(0, 0, 0, 0.7);
+      min-height: 60px;
     }
 
     p {
       color: white;
       text-align: center;
-      font-size: 18px;
+      font-size: clamp(14px, 3vw, 18px); /* 响应式字体：最小14px，最大18px */
       margin: 0;
       flex: 1;
+      padding: 0 10px;
+      line-height: 1.4;
     }
 
     .language-switch {
       display: flex;
-      gap: 10px;
-      margin-left: 20px;
+      gap: 8px;
+      margin-left: 10px;
+      flex-shrink: 0;
     }
 
     .lang-btn {
-      padding: 8px 15px;
+      padding: 10px 16px;
       border: 2px solid white;
       background-color: transparent;
       color: white;
       cursor: pointer;
-      font-size: 14px;
+      font-size: clamp(14px, 2.5vw, 16px); /* 响应式按钮字体 */
       border-radius: 5px;
       transition: all 0.3s;
+      white-space: nowrap;
+      min-width: 60px;
     }
 
     .lang-btn.active {
@@ -59,7 +66,51 @@
     canvas {
       /* 使用视口单位确保始终占满窗口 */
       width: 100vw;
-      height: calc(100vh - 60px); /* 减去header的高度 */
+      height: calc(100vh - 80px); /* 减去header的高度 */
+    }
+
+    /* 移动端适配 */
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+        min-height: auto;
+      }
+
+      p {
+        font-size: clamp(16px, 4vw, 20px); /* 移动端更大的字体 */
+        padding: 0;
+      }
+
+      .language-switch {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .lang-btn {
+        flex: 1;
+        max-width: 120px;
+        padding: 12px 20px;
+        font-size: 16px;
+      }
+
+      canvas {
+        height: calc(100vh - 120px);
+      }
+    }
+
+    /* 超小屏幕适配 */
+    @media (max-width: 480px) {
+      p {
+        font-size: 18px;
+      }
+
+      .lang-btn {
+        padding: 14px 24px;
+        font-size: 18px;
+      }
     }
   </style>
 </head>
@@ -106,7 +157,33 @@
 
     function updateCanvasSize() {
       canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight - 60; // 减去header的高度
+      // 根据屏幕宽度动态调整header高度
+      const headerHeight = window.innerWidth <= 768 ? 120 : 80;
+      canvas.height = window.innerHeight - headerHeight;
+    }
+
+    // 根据屏幕尺寸动态计算字体大小
+    function getResponsiveFontSize() {
+      const width = window.innerWidth;
+      if (width <= 480) {
+        // 超小屏幕（手机竖屏）
+        return {
+          title: 36,
+          tip: 18
+        };
+      } else if (width <= 768) {
+        // 平板和手机横屏
+        return {
+          title: 48,
+          tip: 24
+        };
+      } else {
+        // 桌面端
+        return {
+          title: 72,
+          tip: 36
+        };
+      }
     }
 
     // 初始设置canvas尺寸
@@ -174,14 +251,17 @@
         tipColorIndex = (tipColorIndex + 1) % colors.length;
       }
 
+      // 获取响应式字体大小
+      const fontSize = getResponsiveFontSize();
+
       const titleColor = colors[titleColorIndex];
-      ctx.font = '72px Arial';
+      ctx.font = `${fontSize.title}px Arial`;
       ctx.fillStyle = titleColor;
       ctx.textAlign = 'center';
       ctx.fillText(translations[currentLanguage].title, canvas.width / 2, canvas.height / 2);
 
       const tipColor = colors[tipColorIndex];
-      ctx.font = '36px Arial';
+      ctx.font = `${fontSize.tip}px Arial`;
       ctx.fillStyle = tipColor;
       ctx.fillText(translations[currentLanguage].tip, canvas.width / 2, canvas.height - 50);
 

@@ -9,7 +9,9 @@ A colorful fireworks greeting website with interactive effects. Click anywhere o
 - ✨ Stunning colorful fireworks effects
 - 🎨 Rainbow-colored dynamic text
 - 🖱️ Interactive click-to-launch fireworks
-- 📱 Responsive design, works on all screen sizes
+- 📱 Responsive design, perfectly adapted for mobile, tablet, and desktop
+- 🌍 Bilingual support (Chinese & English)
+- 📐 Smart font scaling, auto-adapts to different screen sizes
 - 🎯 Clean and lightweight implementation
 
 ## 🚀 Try It Online
@@ -34,7 +36,20 @@ A colorful fireworks greeting website with interactive effects. Click anywhere o
 
 1. Open `index.html` directly in your browser
 2. Click anywhere on the screen to launch fireworks
-3. Enjoy the colorful visual effects and festive wishes
+3. Use the language switch buttons in the top-right corner
+4. Works perfectly on mobile phones, tablets, and desktop computers
+
+## 📱 Mobile Optimization
+
+This project has been specially optimized for mobile devices:
+
+- **Smart Font Scaling**: Text size automatically adjusts based on screen size
+  - Mobile portrait: Title 36px, Tip 18px
+  - Tablet/Mobile landscape: Title 48px, Tip 24px
+  - Desktop: Title 72px, Tip 36px
+- **Responsive Layout**: Automatically switches to vertical layout on mobile for easier interaction
+- **Touch Optimized**: Larger buttons for easy finger tapping
+- **Adaptive Spacing**: Padding and spacing automatically adjust for different devices
 
 ## 🛠️ Tech Stack
 
