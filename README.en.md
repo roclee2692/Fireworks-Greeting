@@ -93,7 +93,7 @@ MIT License - See LICENSE file for details
 
 ## 🎉 Wishes
 
-"May your 2025 be as brilliant as fireworks, with every dream shining brightly. Happy New Year!"
+"May your 2026 be as brilliant as fireworks, with every dream shining brightly. Happy New Year!"
 
 ---
 
