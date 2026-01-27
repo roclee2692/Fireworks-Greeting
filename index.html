@@ -13,31 +13,100 @@
       background-color: black;
     }
 
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      background-color: rgba(0, 0, 0, 0.7);
+    }
+
     p {
       color: white;
       text-align: center;
-      font-size: 24px;
-      margin-bottom: 10px;
+      font-size: 18px;
+      margin: 0;
+      flex: 1;
+    }
+
+    .language-switch {
+      display: flex;
+      gap: 10px;
+      margin-left: 20px;
+    }
+
+    .lang-btn {
+      padding: 8px 15px;
+      border: 2px solid white;
+      background-color: transparent;
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      border-radius: 5px;
+      transition: all 0.3s;
+    }
+
+    .lang-btn.active {
+      background-color: white;
+      color: black;
+      font-weight: bold;
+    }
+
+    .lang-btn:hover {
+      transform: scale(1.05);
     }
 
     canvas {
       /* 使用视口单位确保始终占满窗口 */
       width: 100vw;
-      height: calc(100vh - 100px); /* 减去<p>标签的高度（假设字体大小24px + 下边距10px） */
+      height: calc(100vh - 60px); /* 减去header的高度 */
     }
   </style>
 </head>
 
 <body>
-  <p>“愿你在2025年里，生活如烟花般绚烂，每一个梦想都能绽放光彩，新年快乐！”</p >
+  <div class="header">
+    <p id="greeting">"愿你在2025年里，生活如烟花般绚烂，每一个梦想都能绽放光彩，新年快乐！"</p>
+    <div class="language-switch">
+      <button class="lang-btn active" onclick="setLanguage('zh')">中文</button>
+      <button class="lang-btn" onclick="setLanguage('en')">English</button>
+    </div>
+  </div>
   <canvas id="greetingCanvas"></canvas>
   <script>
+    // 语言数据
+    const translations = {
+      zh: {
+        greeting: '"愿你在2025年里，生活如烟花般绚烂，每一个梦想都能绽放光彩，新年快乐！"',
+        title: '2025新年快乐！',
+        tip: '点击屏幕发射烟花'
+      },
+      en: {
+        greeting: '"May your 2025 be as brilliant as fireworks, with every dream shining brightly. Happy New Year!"',
+        title: 'Happy 2025!',
+        tip: 'Click to launch fireworks'
+      }
+    };
+
+    let currentLanguage = 'zh';
+
+    function setLanguage(lang) {
+      currentLanguage = lang;
+      document.getElementById('greeting').textContent = translations[lang].greeting;
+      
+      // 更新按钮样式
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+    }
+
     const canvas = document.getElementById('greetingCanvas');
     const ctx = canvas.getContext('2d');
 
     function updateCanvasSize() {
       canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight - 34; // 减去<p>标签的高度
+      canvas.height = window.innerHeight - 60; // 减去header的高度
     }
 
     // 初始设置canvas尺寸
@@ -109,12 +178,12 @@
       ctx.font = '72px Arial';
       ctx.fillStyle = titleColor;
       ctx.textAlign = 'center';
-      ctx.fillText('2025新年快乐！', canvas.width / 2, canvas.height / 2);
+      ctx.fillText(translations[currentLanguage].title, canvas.width / 2, canvas.height / 2);
 
       const tipColor = colors[tipColorIndex];
       ctx.font = '36px Arial';
       ctx.fillStyle = tipColor;
-      ctx.fillText('点击屏幕发射烟花', canvas.width / 2, canvas.height - 50);
+      ctx.fillText(translations[currentLanguage].tip, canvas.width / 2, canvas.height - 50);
 
       requestAnimationFrame(drawScene);
     }
