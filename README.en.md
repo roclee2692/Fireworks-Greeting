@@ -1,0 +1,75 @@
+🌐 **Language / 语言**: English | [中文](README.md)
+
+# 🎆 New Year Fireworks Greeting Website
+
+A colorful fireworks greeting website with interactive effects. Click anywhere on the screen to launch fireworks!
+
+## 🎆 Features
+
+- ✨ Stunning colorful fireworks effects
+- 🎨 Rainbow-colored dynamic text
+- 🖱️ Interactive click-to-launch fireworks
+- 📱 Responsive design, works on all screen sizes
+- 🎯 Clean and lightweight implementation
+
+## 🚀 Try It Online
+
+### 📍 Current Access Method
+- **GitHub Pages** (Recommended): [https://roclee2692.github.io/Fireworks-Greeting/](https://roclee2692.github.io/Fireworks-Greeting/)
+  - ✅ Permanently free, real-time deployment
+
+### 📜 Deployment History (Commercial Domain Showcase)
+- **Original Custom Domain**: `https://roclee9999.us.kg/` 
+  - ⚠️ Expired (free domains typically valid for 1 year only)
+  - 💡 Demonstrates experience with custom domain deployment (DNS configuration, parameter tuning, etc.)
+
+## 📝 How to Use
+
+1. Open `index.html` directly in your browser
+2. Click anywhere on the screen to launch fireworks
+3. Enjoy the colorful visual effects and festive wishes
+
+## 🛠️ Tech Stack
+
+- HTML5
+- CSS3
+- JavaScript (Canvas API)
+
+## 📦 Deployment Options
+
+### GitHub Pages (Recommended ⭐)
+The simplest and most cost-effective solution:
+
+1. Push code to your GitHub repository
+2. Go to repository Settings → Pages
+3. Select main branch as deployment source
+4. Wait for deployment to complete, then access via `username.github.io/Fireworks-Greeting`
+
+### Custom Domain Deployment (Paid)
+- Requires domain purchase
+- Configure DNS resolution and GitHub Pages settings
+- Requires parameter tuning to ensure correct mapping
+- This project previously deployed on custom domain `roclee9999.us.kg` (proof of deployment experience)
+
+### Other Hosting Platforms
+- Cloudflare Pages
+- Vercel
+- Netlify
+
+### About Domains
+- **GitHub Pages Free Domain** (`username.github.io`) - Permanently free and stable
+- **Free Temporary Domains** (e.g., .us.kg) - May require renewal, typically valid for 1 year
+- **Custom Paid Domain** - Must be purchased, typically $8-15/year
+
+## 📄 License
+
+MIT License - See LICENSE file for details
+
+## 🎉 Wishes
+
+"May your 2025 be as brilliant as fireworks, with every dream shining brightly. Happy New Year!"
+
+---
+
+**Author**: roclee2692  
+**Last Updated**: 2025

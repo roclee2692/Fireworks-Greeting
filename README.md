@@ -1,4 +1,6 @@
-# 新年快乐烟花祝福网站
+🌐 **Language / 语言**: [English](README.en.md) | 中文
+
+# 🎆 新年快乐烟花祝福网站
 
 一个炫彩烟花效果的新年祝福网站，点击屏幕即可发射烟花！
 
@@ -13,7 +15,7 @@
 ## 🚀 在线体验
 
 ### 📍 当前访问方式
-- **GitHub Pages**（推荐）：[https://roclee2692.github.io/Project/](https://roclee2692.github.io/Project/)
+- **GitHub Pages**（推荐）：[https://roclee2692.github.io/Fireworks-Greeting/](https://roclee2692.github.io/Fireworks-Greeting/)
   - ✅ 永久免费，实时部署
 
 ### 📜 部署历史（商业域名展示）
@@ -41,7 +43,7 @@
 1. 将代码推送到 GitHub 仓库
 2. 进入仓库设置 → Pages
 3. 选择主分支作为部署源
-4. 等待部署完成，即可通过 `username.github.io/Project` 访问
+4. 等待部署完成，即可通过 `username.github.io/Fireworks-Greeting` 访问
 
 ### 自定义域名部署（需付费）
 - 需要购买域名
