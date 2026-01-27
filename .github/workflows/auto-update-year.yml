@@ -1,0 +1,64 @@
+name: Auto Update Year on New Year
+
+on:
+  schedule:
+    # 每年1月1日 00:00 UTC 执行
+    - cron: '0 0 1 1 *'
+  workflow_dispatch: # 也可以手动触发
+
+jobs:
+  update-year:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      commit-message: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Get current year
+        id: year
+        run: |
+          CURRENT_YEAR=$(date +%Y)
+          LAST_YEAR=$((CURRENT_YEAR - 1))
+          echo "current_year=$CURRENT_YEAR" >> $GITHUB_OUTPUT
+          echo "last_year=$LAST_YEAR" >> $GITHUB_OUTPUT
+          echo "Current year: $CURRENT_YEAR"
+          echo "Last year: $LAST_YEAR"
+
+      - name: Update year in index.html
+        run: |
+          sed -i "s/${{ steps.year.outputs.last_year }}/${{ steps.year.outputs.current_year }}/g" index.html
+
+      - name: Update year in README.md
+        run: |
+          sed -i "s/${{ steps.year.outputs.last_year }}/${{ steps.year.outputs.current_year }}/g" README.md
+
+      - name: Update year in README.en.md
+        run: |
+          sed -i "s/${{ steps.year.outputs.last_year }}/${{ steps.year.outputs.current_year }}/g" README.en.md
+
+      - name: Check if changes were made
+        id: check_changes
+        run: |
+          if git diff --quiet; then
+            echo "No changes detected"
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+          else
+            echo "Changes detected"
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Configure git
+        if: steps.check_changes.outputs.has_changes == 'true'
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+
+      - name: Commit and push changes
+        if: steps.check_changes.outputs.has_changes == 'true'
+        run: |
+          git add -A
+          git commit -m "chore: 🎆 自动更新年份为 ${{ steps.year.outputs.current_year }}"
+          git push
