@@ -264,7 +264,15 @@
       ctx.font = `${fontSize.tip}px Arial`;
       ctx.fillStyle = tipColor;
       // 根据屏幕尺寸调整底部边距，避免被浏览器UI遮挡
-      const bottomMargin = window.innerWidth <= 768 ? 100 : 60;
+      // 手机端需要更大的边距以避开底部工具栏
+      let bottomMargin;
+      if (window.innerWidth <= 480) {
+        bottomMargin = 150; // 超小屏幕（手机竖屏）
+      } else if (window.innerWidth <= 768) {
+        bottomMargin = 120; // 平板/手机横屏
+      } else {
+        bottomMargin = 80; // 桌面端
+      }
       ctx.fillText(translations[currentLanguage].tip, canvas.width / 2, canvas.height - bottomMargin);
 
       requestAnimationFrame(drawScene);
