@@ -17,8 +17,15 @@
 ### 📍 当前访问方式
 - **GitHub Pages**（推荐）：[https://roclee2692.github.io/Fireworks-Greeting/](https://roclee2692.github.io/Fireworks-Greeting/)
   - ✅ 永久免费，实时部署
+  - 🤖 支持年份自动更新
 
 ### 📜 部署历史（商业域名展示）
+- **Cloudflare Pages部署** (2025年6月4日)
+  - 平台: Cloudflare Pages
+  - 部署URL: https://97842b04.project-29i.pages.dev
+  - 状态: ✅ 部署成功
+  - 说明: 商业级静态网站托管服务展示
+
 - **原始自定义域名**：`https://roclee9999.us.kg/` 
   - ⚠️ 已过期（免费域名仅有效期1年）
   - 💡 证明了自定义域名部署的经验（涉及DNS配置、参数调整等）
@@ -44,6 +51,25 @@
 2. 进入仓库设置 → Pages
 3. 选择主分支作为部署源
 4. 等待部署完成，即可通过 `username.github.io/Fireworks-Greeting` 访问
+
+### 🤖 年份自动更新功能
+项目配置了GitHub Actions自动更新工作流：
+
+**工作原理：**
+- ⏰ 每年1月1日 00:00 UTC自动执行
+- 🔄 自动检测当前年份
+- ✏️ 自动将上一年的年份替换为当前年份
+- 📄 更新所有包含年份的文件（index.html、README等）
+- 📤 自动提交和推送更改到GitHub
+- 🌐 网页内容自动同步更新
+
+**示例流程：**
+```
+2026年1月1日 → GitHub Actions执行 → 2025 → 2026 → 自动提交 → 网页更新
+```
+
+**手动测试方法：**
+访问 Actions标签，找到 "Auto Update Year on New Year" workflow，点击"Run workflow"即可立即执行
 
 ### 自定义域名部署（需付费）
 - 需要购买域名

@@ -17,8 +17,15 @@ A colorful fireworks greeting website with interactive effects. Click anywhere o
 ### 📍 Current Access Method
 - **GitHub Pages** (Recommended): [https://roclee2692.github.io/Fireworks-Greeting/](https://roclee2692.github.io/Fireworks-Greeting/)
   - ✅ Permanently free, real-time deployment
+  - 🤖 Supports automatic year update
 
-### 📜 Deployment History (Commercial Domain Showcase)
+### 📜 Deployment History (Commercial Hosting Showcase)
+- **Cloudflare Pages Deployment** (June 4, 2025)
+  - Platform: Cloudflare Pages
+  - Deployment URL: https://97842b04.project-29i.pages.dev
+  - Status: ✅ Deploy successful!
+  - Description: Commercial-grade static website hosting service showcase
+
 - **Original Custom Domain**: `https://roclee9999.us.kg/` 
   - ⚠️ Expired (free domains typically valid for 1 year only)
   - 💡 Demonstrates experience with custom domain deployment (DNS configuration, parameter tuning, etc.)
@@ -44,6 +51,25 @@ The simplest and most cost-effective solution:
 2. Go to repository Settings → Pages
 3. Select main branch as deployment source
 4. Wait for deployment to complete, then access via `username.github.io/Fireworks-Greeting`
+
+### 🤖 Automatic Year Update Feature
+The project includes a GitHub Actions workflow for automatic annual updates:
+
+**How It Works:**
+- ⏰ Runs automatically on January 1st at 00:00 UTC every year
+- 🔄 Auto-detects the current year
+- ✏️ Replaces the previous year with the current year
+- 📄 Updates all files containing year information (index.html, README, etc.)
+- 📤 Automatically commits and pushes changes to GitHub
+- 🌐 Website content syncs automatically
+
+**Example Flow:**
+```
+January 1, 2026 → GitHub Actions runs → 2025 → 2026 → Auto-commit → Website updates
+```
+
+**Manual Testing:**
+Visit the Actions tab, find the "Auto Update Year on New Year" workflow, click "Run workflow" to execute immediately
 
 ### Custom Domain Deployment (Paid)
 - Requires domain purchase
