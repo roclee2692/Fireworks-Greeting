@@ -1,116 +1,65 @@
-🌐 **Language / 语言**: English | [中文](README.md)
+🌐 **Language / 语言**: [中文](README.md) | English | [Deutsch](README.de.md)
 
 # 🎆 New Year Fireworks Greeting Website
 
-A colorful fireworks greeting website with interactive effects. Click anywhere on the screen to launch fireworks!
+An interactive New Year greeting built with HTML, CSS and JavaScript. Click the canvas to launch colorful fireworks.
 
 ## 🎆 Features
 
-- ✨ Stunning colorful fireworks effects
-- 🎨 Rainbow-colored dynamic text
-- 🖱️ Interactive click-to-launch fireworks
-- 📱 Responsive design, perfectly adapted for mobile, tablet, and desktop
-- 🌍 Bilingual support (Chinese & English)
-- 📐 Smart font scaling, auto-adapts to different screen sizes
-- 🎯 Clean and lightweight implementation
+- Colorful particle fireworks (50 particles per canvas click) and color-changing title and hint
+- Chinese and English interface, with Chinese as the initial language
+- Layout, font sizes, canvas size and bottom spacing adapted to viewport width
+- Single-file implementation without a build step, backend or third-party runtime dependencies
 
-## 🚀 Try It Online
+## 🚀 Try it online
 
-### 📍 Current Access Method
-- **GitHub Pages** (Recommended): [https://roclee2692.github.io/Fireworks-Greeting/](https://roclee2692.github.io/Fireworks-Greeting/)
-  - ✅ Permanently free, real-time deployment
-  - 🤖 Supports automatic year update
+- **GitHub Pages**: [Open the fireworks greeting](https://roclee2692.github.io/Fireworks-Greeting/).
+- During this documentation review, the live page displayed the year's greeting in both languages. Desktop Chrome confirmed language switching and fireworks after a canvas click. Other devices, browsers and the exact deployed commit were not verified.
 
-### 📜 Deployment History (Commercial Hosting Showcase)
-- **Cloudflare Pages Deployment** (June 4, 2025)
-  - Platform: Cloudflare Pages
-  - Deployment URL: https://97842b04.project-29i.pages.dev
-  - Status: ✅ Deploy successful!
-  - Description: Commercial-grade static website hosting service showcase
+### 📜 Deployment history
 
-- **Original Custom Domain**: `https://roclee9999.us.kg/` 
-  - ⚠️ Expired (free domains typically valid for 1 year only)
-  - 💡 Demonstrates experience with custom domain deployment (DNS configuration, parameter tuning, etc.)
+- The original README records a Cloudflare Pages deployment on June 4, 2025 (historical URL: https://97842b04.project-29i.pages.dev).
+- The original custom domain, `roclee9999.us.kg`, was reported expired. Neither historical address was rechecked; their current availability is unknown.
 
-## 📝 How to Use
+## 📝 Usage
 
-1. Open `index.html` directly in your browser
-2. Click anywhere on the screen to launch fireworks
-3. Use the language switch buttons in the top-right corner
-4. Works perfectly on mobile phones, tablets, and desktop computers
+1. Open [index.html](index.html) directly in a Canvas-capable browser, or visit the online page.
+2. Click the black canvas area to launch fireworks.
+3. Select 中文 or English at the top to switch greeting text.
 
-## 📱 Mobile Optimization
+## 📱 Responsive layout
 
-This project has been specially optimized for mobile devices:
+| Viewport width | Canvas title | Canvas hint |
+| --- | ---: | ---: |
+| ≤ 480 px | 36 px | 18 px |
+| 481–768 px | 48 px | 24 px |
+| > 768 px | 72 px | 36 px |
 
-- **Smart Font Scaling**: Text size automatically adjusts based on screen size
-  - Mobile portrait: Title 36px, Tip 18px
-  - Tablet/Mobile landscape: Title 48px, Tip 24px
-  - Desktop: Title 72px, Tip 36px
-- **Responsive Layout**: Automatically switches to vertical layout on mobile for easier interaction
-- **Touch Optimized**: Larger buttons for easy finger tapping
-- **Adaptive Spacing**: Padding and spacing automatically adjust for different devices
+At widths up to 768 px, the header uses a vertical layout; canvas dimensions are recalculated on resize. The source includes responsive rules, but does not guarantee identical appearance across all devices or browser toolbars.
 
-## 🛠️ Tech Stack
+## 🛠️ Tech stack
 
-- HTML5
-- CSS3
-- JavaScript (Canvas API)
+HTML5 · CSS3 · JavaScript · Canvas 2D API
 
-## 📦 Deployment Options
+## 📦 Deployment
 
-### GitHub Pages (Recommended ⭐)
-The simplest and most cost-effective solution:
+The [GitHub Pages deployment workflow](.github/workflows/deploy.yml) is configured to publish the full repository directory on pushes to main. The repository must be configured to use GitHub Actions as its Pages source. The static page can also be hosted on services such as Cloudflare Pages, Vercel or Netlify; custom domains require separate configuration.
 
-1. Push code to your GitHub repository
-2. Go to repository Settings → Pages
-3. Select main branch as deployment source
-4. Wait for deployment to complete, then access via `username.github.io/Fireworks-Greeting`
+### 🤖 Annual year-update workflow
 
-### 🤖 Automatic Year Update Feature
-The project includes a GitHub Actions workflow for automatic annual updates:
+The [annual workflow](.github/workflows/auto-update-year.yml) defines a cron for January 1 at 00:00 UTC (08:00 China Standard Time), plus a manual dispatch option. It reads the runtime year, attempts to replace the previous year's digits in `index.html`, `README.md` and `README.en.md`, and commits changes. The German README uses year-neutral text.
 
-**How It Works:**
-- ⏰ Runs automatically on January 1st at 00:00 UTC every year
-- 🔄 Auto-detects the current year
-- ✏️ Replaces the previous year with the current year
-- 📄 Updates all files containing year information (index.html, README, etc.)
-- 📤 Automatically commits and pushes changes to GitHub
-- 🌐 Website content syncs automatically
+**This is a configured update mechanism, not a demonstrated successful annual update.**
 
-**Example Flow:**
-```
-January 1, 2026 → GitHub Actions runs → 2025 → 2026 → Auto-commit → Website updates
-```
-
-**Manual Testing:**
-Visit the Actions tab, find the "Auto Update Year on New Year" workflow, click "Run workflow" to execute immediately
-
-### Custom Domain Deployment (Paid)
-- Requires domain purchase
-- Configure DNS resolution and GitHub Pages settings
-- Requires parameter tuning to ensure correct mapping
-- This project previously deployed on custom domain `roclee9999.us.kg` (proof of deployment experience)
-
-### Other Hosting Platforms
-- Cloudflare Pages
-- Vercel
-- Netlify
-
-### About Domains
-- **GitHub Pages Free Domain** (`username.github.io`) - Permanently free and stable
-- **Free Temporary Domains** (e.g., .us.kg) - May require renewal, typically valid for 1 year
-- **Custom Paid Domain** - Must be purchased, typically $8-15/year
+- The page embeds static year strings; they do not change with the visitor's local time.
+- The workflow includes `commit-message: write`, which is not listed in the [supported GitHub Actions permissions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions) and may prevent execution.
+- According to [GitHub's workflow triggering rules](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow), a push made using the default `GITHUB_TOKEN` generally does not trigger another workflow. A successful annual commit therefore does not guarantee a Pages deployment.
+- The Actions API returned no historical runs at review time. The next annual update should be verified separately in the annual job, main source and live page. No manual dispatch was performed.
 
 ## 📄 License
 
-MIT License - See LICENSE file for details
+[MIT License](LICENSE)
 
 ## 🎉 Wishes
 
-"May your 2026 be as brilliant as fireworks, with every dream shining brightly. Happy New Year!"
-
----
-
-**Author**: roclee2692  
-**Last Updated**: 2025
+May your new year be as brilliant as fireworks, with every dream shining brightly!
