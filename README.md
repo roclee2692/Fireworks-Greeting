@@ -1,116 +1,65 @@
-🌐 **Language / 语言**: [English](README.en.md) | 中文
+🌐 **Language / 语言**: 中文 | [English](README.en.md) | [Deutsch](README.de.md)
 
 # 🎆 新年快乐烟花祝福网站
 
-一个炫彩烟花效果的新年祝福网站，点击屏幕即可发射烟花！
+一个纯 HTML、CSS 和 JavaScript 的交互式新年祝福页面，在 Canvas 上点击即可发射彩色烟花。
 
 ## 🎆 功能特性
 
-- ✨ 绚烂的彩色烟花效果
-- 🎨 炫彩变色文字
-- 🖱️ 交互式点击发射烟花
-- 📱 响应式设计，完美适配手机、平板和电脑
-- 🌍 中英文双语支持
-- 📐 智能字体缩放，不同屏幕尺寸自动适配
-- 🎯 简洁轻量级实现
+- 彩色粒子烟花（每次画布点击生成 50 个粒子），标题和提示文字随时间变色
+- 中英文界面切换，页面默认中文
+- 根据视口宽度调整布局、字号、画布大小和底部间距
+- 单文件实现，无需构建工具、后端或第三方运行时依赖
 
 ## 🚀 在线体验
 
-### 📍 当前访问方式
-- **GitHub Pages**（推荐）：[https://roclee2692.github.io/Fireworks-Greeting/](https://roclee2692.github.io/Fireworks-Greeting/)
-  - ✅ 永久免费，实时部署
-  - 🤖 支持年份自动更新
+- **GitHub Pages**：[打开烟花祝福页](https://roclee2692.github.io/Fireworks-Greeting/)。
+- 本次文档核查时，线上页面显示当年的中英文祝福；桌面 Chrome 中已看到两种语言可切换，并在点击画布后显示烟花。未验证所有移动设备或浏览器，也未验证线上部署对应的提交。
 
-### 📜 部署历史（商业域名展示）
-- **Cloudflare Pages部署** (2025年6月4日)
-  - 平台: Cloudflare Pages
-  - 部署URL: https://97842b04.project-29i.pages.dev
-  - 状态: ✅ 部署成功
-  - 说明: 商业级静态网站托管服务展示
+### 📜 部署历史
 
-- **原始自定义域名**：`https://roclee9999.us.kg/` 
-  - ⚠️ 已过期（免费域名仅有效期1年）
-  - 💡 证明了自定义域名部署的经验（涉及DNS配置、参数调整等）
+- 原 README 记录曾于 2025 年 6 月 4 日部署至 Cloudflare Pages（历史地址：https://97842b04.project-29i.pages.dev）。
+- 原自定义域名 `roclee9999.us.kg` 在原 README 中记录为已过期；两项历史地址均未重新验证，不能据此判断现有可用性。
 
 ## 📝 使用方法
 
-1. 直接在浏览器中打开 `index.html` 文件
-2. 点击屏幕任意位置即可发射烟花
-3. 使用右上角按钮切换中英文界面
-4. 支持手机、平板、电脑等各种设备访问
+1. 直接用支持 Canvas 的浏览器打开 [index.html](index.html)，或访问上面的在线页面。
+2. 点击黑色画布区域发射烟花。
+3. 选择顶部的中文或 English 按钮切换祝福文字。
 
-## 📱 移动端优化
+## 📱 移动端适配
 
-本项目经过专门优化，完美支持移动设备：
+| 视口宽度 | Canvas 标题字号 | Canvas 提示字号 |
+| --- | ---: | ---: |
+| ≤ 480 px | 36 px | 18 px |
+| 481–768 px | 48 px | 24 px |
+| > 768 px | 72 px | 36 px |
 
-- **智能字体缩放**：根据屏幕尺寸自动调整文字大小
-  - 手机竖屏：标题 36px，提示 18px
-  - 平板/手机横屏：标题 48px，提示 24px
-  - 桌面端：标题 72px，提示 36px
-- **响应式布局**：移动端自动切换为垂直布局，更易操作
-- **触摸优化**：按钮增大，方便手指点击
-- **自适应间距**：不同设备自动调整内边距和间距
+不超过 768 px 时，页头采用纵向布局，画布尺寸在窗口缩放时重新计算。源码提供响应式规则，但不保证每台设备上的工具栏、内容高度和视觉效果都一致。
 
 ## 🛠️ 技术栈
 
-- HTML5
-- CSS3
-- JavaScript (Canvas API)
+HTML5 · CSS3 · JavaScript · Canvas 2D API
 
 ## 📦 部署方案
 
-### GitHub Pages（推荐 ⭐）
-最简单的方案，完全免费且永久：
+项目包含 [GitHub Pages 部署工作流](.github/workflows/deploy.yml)，配置为 main 分支 push 时发布整个仓库目录。使用该流程需要仓库正确配置 GitHub Pages 的 Actions 部署来源。静态页面也可由 Cloudflare Pages、Vercel 或 Netlify 等托管平台发布；自定义域名需另行配置。
 
-1. 将代码推送到 GitHub 仓库
-2. 进入仓库设置 → Pages
-3. 选择主分支作为部署源
-4. 等待部署完成，即可通过 `username.github.io/Fireworks-Greeting` 访问
+### 🤖 年份更新工作流
 
-### 🤖 年份自动更新功能
-项目配置了GitHub Actions自动更新工作流：
+[年度工作流](.github/workflows/auto-update-year.yml)配置了每年 1 月 1 日 00:00 UTC（北京时间 08:00）的 cron，以及手动触发入口。它读取运行时年份，尝试用文本替换更新 `index.html`、`README.md` 和 `README.en.md` 中上一年的数字，并提交变更；德文 README 采用不依赖具体年份的文字。
 
-**工作原理：**
-- ⏰ 每年1月1日 00:00 UTC自动执行
-- 🔄 自动检测当前年份
-- ✏️ 自动将上一年的年份替换为当前年份
-- 📄 更新所有包含年份的文件（index.html、README等）
-- 📤 自动提交和推送更改到GitHub
-- 🌐 网页内容自动同步更新
+**注意：这是一项计划中的自动更新，不是已经证实运行成功的功能。**
 
-**示例流程：**
-```
-2026年1月1日 → GitHub Actions执行 → 2025 → 2026 → 自动提交 → 网页更新
-```
-
-**手动测试方法：**
-访问 Actions标签，找到 "Auto Update Year on New Year" workflow，点击"Run workflow"即可立即执行
-
-### 自定义域名部署（需付费）
-- 需要购买域名
-- 配置DNS解析和GitHub Pages设置
-- 需要调整各种参数确保正确映射
-- 本项目曾部署过自定义域名 `roclee9999.us.kg`（作为部署经验的证明）
-
-### 其他托管平台
-- Cloudflare Pages
-- Vercel
-- Netlify
-
-### 关于域名
-- **GitHub Pages 的免费域名** (`username.github.io`) - 永久免费且稳定
-- **免费临时域名**（如.us.kg） - 需要续费，通常仅有1年有效期
-- **自定义付费域名** - 需要购买，价格通常为 $8-15 /年
+- 页面年份是静态文本，不会随访问者本地时间自动改变。
+- 当前工作流包含未列入 [GitHub Actions 支持的权限](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#permissions) 的 `commit-message: write`，可能影响执行。
+- GitHub 的 [工作流触发规则](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow)规定默认 `GITHUB_TOKEN` 导致的 push 通常不触发另一工作流，因此即使年度任务成功提交，也不能保证 Pages 部署随之执行。
+- 本次核查时 Actions 未返回历史运行记录；下一次年度更新需分别检查年度任务、main 源码和线上页面。本次未手动触发任务。
 
 ## 📄 许可证
 
-MIT License - 详见 LICENSE 文件
+[MIT License](LICENSE)
 
 ## 🎉 祝福语
 
-"愿你在2026年里，生活如烟花般绚烂，每一个梦想都能绽放光彩，新年快乐！"
-
----
-
-**作者**: roclee2692  
-**最后更新**: 2025年
+愿你新的一年，生活如烟花般绚烂，每一个梦想都能绽放光彩！
