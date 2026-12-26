@@ -1,6 +1,7 @@
 name: Deploy to GitHub Pages
 
 on:
+  workflow_dispatch: # 年份更新成功后显式触发部署
   push:
     branches:
       - main
