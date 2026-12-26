@@ -62,3 +62,15 @@ jobs:
           git add index.html README.md README.en.md
           git commit -m "chore: 🎆 自动更新年份为 ${{ steps.year.outputs.current_year }}"
           git push
+
+  deploy-updated-site:
+    if: github.event_name != 'push' && github.ref == 'refs/heads/main'
+    needs: update-year
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
